@@ -119,7 +119,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
   <form class="box" id="f" onsubmit="return false">
     <h2>Buat Laporan Shortage</h2>
     <label for="nama">Updated By</label>
-    <input id="nama" placeholder="cth: Dadang / Satori" autocomplete="off">
+    <input id="nama" placeholder="Masukkan Nama... " autocomplete="off">
     <div class="row">
       <div><label for="tgl">Tanggal Update</label><input id="tgl" type="date"></div>
       <div><label for="line">Line</label><select id="line"><option>LINE A</option><option>LINE B</option></select></div>
@@ -324,7 +324,7 @@ function render(){
 function itemHTML(){return `<div class="item"><div class="ihead"><b></b><span><button type="button" class="lnk ipn">+ Tambah Part</button><button type="button" class="lnk idel">Hapus</button></span></div>
 <input class="ipart" list="partList" placeholder="Ketik nama part" autocomplete="off" style="margin-top:6px">
 <div class="row"><div><label>Kekurangan (angka saja)</label><input class="ikur" type="number" inputmode="numeric" min="0" placeholder="cth: 30 (jadi -30)"></div><div><label>Status</label><select class="ista"><option>Shortage</option><option>NG</option><option>Lain-lain</option></select></div></div>
-<label>Remarks</label><input class="irem" placeholder="cth: Psel 325 - on progress disposal"></div>`}
+<label>Remarks</label><input class="irem" placeholder="Tulis Keterangan..."></div>`}
 function addItem(f){$('items').insertAdjacentHTML('beforeend',itemHTML());const a=$('items').querySelectorAll('.ipart');if(f!==false)a[a.length-1].focus()}
 function resetItems(){$('items').innerHTML='';addItem(false)}
 $('addItem').onclick=addItem;

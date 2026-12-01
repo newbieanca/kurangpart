@@ -323,7 +323,7 @@ function render(){
 // Form multi-part
 function itemHTML(){return `<div class="item"><div class="ihead"><b></b><span><button type="button" class="lnk ipn">+ Tambah Part</button><button type="button" class="lnk idel">Hapus</button></span></div>
 <input class="ipart" list="partList" placeholder="Ketik nama part" autocomplete="off" style="margin-top:6px">
-<div class="row"><div><label>Kekurangan (angka saja)</label><input class="ikur" type="number" inputmode="numeric" min="0" placeholder="cth: 30 (jadi -30)"></div><div><label>Status</label><select class="ista"><option>Shortage</option><option>NG</option><option>Lain-lain</option></select></div></div>
+<div class="row"><div><label>Kekurangan (angka saja)</label><input class="ikur" type="number" inputmode="numeric" min="0" placeholder="Tulis qty kurang"></div><div><label>Status</label><select class="ista"><option>Shortage</option><option>NG</option><option>Lain-lain</option></select></div></div>
 <label>Remarks</label><input class="irem" placeholder="Tulis Keterangan..."></div>`}
 function addItem(f){$('items').insertAdjacentHTML('beforeend',itemHTML());const a=$('items').querySelectorAll('.ipart');if(f!==false)a[a.length-1].focus()}
 function resetItems(){$('items').innerHTML='';addItem(false)}

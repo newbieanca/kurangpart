@@ -141,6 +141,82 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 .pbar.blue i{background:#1A56DB}
 .qdl dd{white-space:pre-line}
 input:disabled{background:#EEF0F3;color:#9AA0A6}
+#qBg,#qdBg,#quBg{justify-content:center}
+#nav button{padding:8px 2px 7px}
+#qdPart,.qcard .pname{text-transform:uppercase}
+#qdPart{font-size:17px;letter-spacing:.2px}
+.kv{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.35}
+.kv>span:first-child{flex:0 0 36%;color:var(--mute);font-size:12.5px;font-weight:700;padding-top:1px}
+.kv>span:last-child{flex:1;min-width:0;color:var(--ink);font-weight:500;word-break:break-word;white-space:pre-line}
+.kvs{margin:8px 0 4px;border-top:1px dashed var(--line)}
+/* ---- diagram ---- */
+.cv{--tx:var(--ink);--mu:var(--mute);--tr:#E8EAED;--bd:var(--line)}
+.cv.dk{--tx:#fff;--mu:#9AA0A6;--tr:#2A3038;--bd:#2A3038;--ccbg:#181C22;--kpbg:#181C22}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.kp{background:var(--kpbg,#F4F5F7);border-radius:10px;padding:8px 6px;text-align:center}
+.kp small{display:block;font-size:.72em;font-weight:700;color:var(--mu)}.kp b{font-size:1.5em;font-weight:800;color:var(--tx)}
+.cgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.cc{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--ccbg,#fff);min-width:0}
+.cc h3{margin:0 0 8px;font-size:.85em;color:var(--mu);font-weight:800;letter-spacing:.3px}
+.dn2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.donut{width:8.5em;flex:none}.donut .dn{font-size:38px;font-weight:800;fill:var(--tx)}.donut .dl{font-size:12px;fill:var(--mu)}
+.lg{display:flex;flex-direction:column;gap:4px;font-size:.85em;color:var(--tx)}
+.lg i{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:6px}.lg b{margin-left:4px}
+.hbs{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:34% 1fr auto;gap:8px;align-items:center;font-size:.85em;color:var(--tx)}
+.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht{height:.9em;border-radius:.45em;background:var(--tr);overflow:hidden}.ht i{display:block;height:100%;border-radius:.45em}
+.vbs{display:flex;gap:6px;align-items:stretch;height:9em}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.8em;color:var(--tx);min-width:0}
+.vt{flex:1;width:70%;display:flex;align-items:flex-end;background:var(--tr);border-radius:6px;overflow:hidden}.vt i{display:block;width:100%;border-radius:6px 6px 0 0}
+.vb span{color:var(--mu);font-size:.85em}
+.nodata{color:var(--mu);font-size:.85em;padding:6px 0}
+/* ---- mode TV ---- */
+body.tvmode{overflow:hidden}
+#tv{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#0F1216;color:#fff;font-size:min(1.6vw,2.9vh);padding:1em 1.6em .8em}
+#tv.on{display:flex}
+.tvtop{display:flex;align-items:center;gap:1.2em;margin-bottom:.7em}
+.tvbrand{display:flex;align-items:center;gap:.6em;font-weight:800;font-size:1.05em;letter-spacing:.08em;flex:0 0 22%}
+.tvbrand img{width:2.2em;height:2.2em;border-radius:.5em}
+.tvhead{flex:1;text-align:center}
+#tvTitle{font-size:1.9em;font-weight:800;letter-spacing:.06em;line-height:1.1}#tvSub{font-size:.8em;color:#9AA0A6;margin-top:.15em}
+.tvclock{flex:0 0 22%;text-align:right}.tvclock b{font-size:1.9em;font-weight:800;display:block;line-height:1}.tvclock span{font-size:.7em;color:#9AA0A6}
+.tvbody{flex:1;min-height:0;position:relative}
+.tvbody .slide{position:absolute;inset:0;display:flex;flex-direction:column;animation:tvin .5s ease}
+@keyframes tvin{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+.tvbot{display:flex;align-items:center;gap:1em;margin-top:.6em;font-size:.6em;color:#9AA0A6}
+.tvdots{display:flex;gap:.4em;flex-wrap:wrap;max-width:40%}.tvdots i{width:.8em;height:.8em;border-radius:50%;background:#2A3038}.tvdots i.on{background:#E60012}
+.tvbar{flex:1;height:.4em;border-radius:.2em;background:#2A3038;overflow:hidden}.tvbar i{display:block;height:100%;background:#E60012;width:0}
+.tvctl{position:absolute;right:1.2em;bottom:2.6em;display:flex;gap:.5em;opacity:0;transition:opacity .3s}.tvctl.show{opacity:1}
+.tvctl button{width:2.4em;height:2.4em;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1em;cursor:pointer}
+.tvtbl{display:flex;flex-direction:column;gap:.4em;flex:1;min-height:0}
+.trow{display:grid;grid-template-columns:5.5em 1.5fr 1.8fr 4.5em 4.5em 4.5em 9em;gap:.8em;align-items:center;background:#181C22;border-radius:.6em;padding:.5em 1em;border-left:.45em solid #555;font-size:1.1em}
+.trow.th{background:none;border-left-color:transparent;color:#9AA0A6;padding-top:0;padding-bottom:0}.trow.th>span{font-size:.62em;font-weight:800;letter-spacing:.08em}
+.trow.rBelum{border-left-color:#E60012}.trow.rPartial{border-left-color:#F5B400}
+.trow .num{text-align:right}.tl{font-weight:700;color:#BDC1C6}.tm{font-weight:800}.tsisa{font-weight:800;font-size:1.25em}
+.rBelum .tsisa{color:#FF5A66}.rPartial .tsisa{color:#F5B400}
+.pill{display:inline-block;font-style:normal;font-weight:800;font-size:.8em;padding:.25em .8em;border-radius:99em;letter-spacing:.05em;color:#fff}
+.pill.Belum,.pill.Open{background:#E60012}.pill.Partial,.pill.Monitoring{background:#F5B400;color:#201600}.pill.Complete,.pill.Closed{background:#1E9E4F}
+.tvempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center}
+.tvempty .big{font-size:5em;line-height:1}.tvempty h2{font-size:2em;margin:0;color:#fff}.tvempty h2::before{display:none}
+.tvcase{display:flex;gap:1.6em;flex:1;min-height:0}
+.tvph{flex:0 0 46%;background:#000;border-radius:.8em;overflow:hidden;display:grid;place-items:center;color:#9AA0A6}.tvph img{width:100%;height:100%;object-fit:contain}
+.tvinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5em}
+.tvchips{display:flex;gap:.6em;align-items:center}.chip{font-style:normal;font-weight:800;font-size:.8em;padding:.25em .8em;border-radius:99em;background:#2A3038}
+.tvpart{margin:0;font-size:2.5em;line-height:1.05;font-weight:800;text-transform:uppercase;word-break:break-word}
+.tvsub{font-size:1.05em;color:#BDC1C6}.tvprob{font-size:1.15em;line-height:1.3}
+.tvstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}.tvstats div{background:#181C22;border-radius:.6em;padding:.45em .7em}
+.tvstats small{display:block;font-size:.6em;color:#9AA0A6;font-weight:800;letter-spacing:.08em}.tvstats b{font-size:2em;font-weight:800}.tvstats b.rr{color:#FF5A66}
+.tvbars span{font-size:.8em;color:#BDC1C6}.tb{height:.7em;border-radius:.35em;background:#2A3038;overflow:hidden;margin:.15em 0 .35em}.tb i{display:block;height:100%}
+.tvact{background:#181C22;border-radius:.6em;padding:.5em .8em;font-size:.9em;white-space:pre-line;max-height:5.4em;overflow:hidden}.tvact small{display:block;font-size:.65em;color:#9AA0A6;font-weight:800}
+.tvmeta{font-size:.75em;color:#9AA0A6;margin-top:auto}
+.tvch{flex:1;display:flex;flex-direction:column;min-height:0}.tvch .kp b{font-size:2em}.tvch .kp small{font-size:.8em}
+.tvch .cgrid{grid-template-columns:1fr 1fr;flex:1;gap:.8em;min-height:0}.tvch .cc{padding:.7em .9em;overflow:hidden}.tvch .cc h3{font-size:.8em}
+.tvch .donut{width:7em}.tvch .vbs{height:6.5em}.tvch .hb,.tvch .lg,.tvch .vb{font-size:.9em}
+@media (orientation:portrait){
+ #tv{font-size:min(3.3vw,2.1vh)}.tvbrand span,.tvclock span{display:none}
+ .trow{grid-template-columns:3.4em 1.5fr 1fr 2.6em 6.4em;gap:.5em;padding:.5em .6em;font-size:.95em}.trow>.num:nth-child(4),.trow>.num:nth-child(5){display:none}.tm{font-size:.85em}.tl{font-size:.8em}.trow .pill{font-size:.68em;padding:.25em .6em}#tvTitle{font-size:1.5em}.tvhead{min-width:0}
+ .tvcase{flex-direction:column}.tvph{flex:0 0 34%}.tvch .cgrid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -210,13 +286,23 @@ input:disabled{background:#EEF0F3;color:#9AA0A6}
     <div id="qList"></div>
   </section>
 
+  <section id="pgD" class="pg">
+    <div class="row" style="align-items:center;margin-bottom:8px">
+      <h2 style="margin:0;flex:1">Diagram</h2>
+      <select id="dPer" style="flex:0 0 auto;width:auto"><option value="month">Bulan ini</option><option value="3m">3 bulan</option><option value="all">Semua</option></select>
+    </div>
+    <button type="button" class="btn sec" id="dTv" style="margin-bottom:10px">📺 Buka Mode TV (layar penuh)</button>
+    <div class="box" id="dShort"></div>
+    <div class="box" id="dDef"></div>
+  </section>
+
   <div class="foot">Powered by NWBC</div>
 </div></main>
 <div id="dock">
   <button class="btn sec" id="bWa">📋 Copy Teks WhatsApp</button>
   <button class="btn sec" id="bImg">🖼️ Download Gambar Tabel</button>
 </div>
-<nav id="nav"><div class="in"><button type="button" data-p="lapor"><span>✍️</span>Lapor</button><button type="button" data-p="sum"><span>📊</span>Summary</button><button type="button" data-p="hist"><span>🕘</span>Riwayat</button><button type="button" data-p="q"><span>🛠️</span>Quality Defect Part</button></div></nav>
+<nav id="nav"><div class="in"><button type="button" data-p="lapor"><span>✍️</span>Lapor</button><button type="button" data-p="sum"><span>📊</span>Summary</button><button type="button" data-p="hist"><span>🕘</span>Riwayat</button><button type="button" data-p="q"><span>🛠️</span>Quality Defect Part</button><button type="button" data-p="d"><span>📈</span>Diagram</button></div></nav>
 
 <datalist id="qPartList"></datalist><datalist id="qSupList"></datalist>
 <div id="qBg">
@@ -231,7 +317,7 @@ input:disabled{background:#EEF0F3;color:#9AA0A6}
     <div class="seg" id="qfCat"><button type="button" data-v="Twintub">Twintub</button><button type="button" data-v="Full Auto">Full Auto</button><button type="button" data-v="Front Loading">Front Loading</button></div>
     <div class="row"><div><label for="qfQty">Total Qty Part</label><input id="qfQty" type="number" inputmode="numeric" min="1" placeholder="cth: 500"></div>
     <div><label for="qfChk">Qty Sudah Dicek</label><input id="qfChk" type="number" inputmode="numeric" min="0" placeholder="cth: 300"></div></div>
-    <label for="qfDef">Total Defect</label><input id="qfDef" type="number" inputmode="numeric" min="0" placeholder="Terisi setelah semua part dicek">
+    <label for="qfDef">Total Defect</label><input id="qfDef" type="number" inputmode="numeric" min="0" placeholder="cth: 25">
     <div class="meta" id="qfHint" style="margin-top:4px"></div>
     <div class="qratio" id="qfRatio"></div>
     <label for="qfDone">Qty Sudah Selesai di-Rework</label><input id="qfDone" type="number" inputmode="numeric" min="0" placeholder="0">
@@ -260,7 +346,7 @@ input:disabled{background:#EEF0F3;color:#9AA0A6}
     <div id="quInfo" class="meta" style="margin-bottom:6px"></div>
     <label for="quWho">Updated By</label><input id="quWho" placeholder="Masukkan Nama.." autocomplete="off">
     <label for="quChk">Qty Sudah Dicek</label><input id="quChk" type="number" inputmode="numeric" min="0">
-    <label for="quDef">Total Defect</label><input id="quDef" type="number" inputmode="numeric" min="0" placeholder="Terisi setelah semua part dicek">
+    <label for="quDef">Total Defect</label><input id="quDef" type="number" inputmode="numeric" min="0" placeholder="cth: 25">
     <div class="meta" id="quHint" style="margin-top:4px"></div>
     <label for="quDone">Qty Sudah Selesai di-Rework</label><input id="quDone" type="number" inputmode="numeric" min="0">
     <label>Status</label>
@@ -268,6 +354,15 @@ input:disabled{background:#EEF0F3;color:#9AA0A6}
     <div class="msg" id="quMsg"></div>
     <div class="row" style="margin-top:6px"><button type="button" class="btn sec" id="quCancel">Batal</button><button type="button" class="btn" id="quSave">SIMPAN UPDATE</button></div>
   </div>
+</div>
+
+<div id="tv">
+  <div class="tvtop"><div class="tvbrand"><img id="tvIcon" alt=""><span>SHORTAGES</span></div>
+    <div class="tvhead"><div id="tvTitle"></div><div id="tvSub"></div></div>
+    <div class="tvclock"><b id="tvTime"></b><span id="tvDate"></span></div></div>
+  <div class="tvbody" id="tvBody"></div>
+  <div class="tvbot"><div class="tvdots" id="tvDots"></div><div class="tvbar"><i id="tvBar"></i></div><span>Powered by NWBC</span></div>
+  <div class="tvctl" id="tvCtl"><button type="button" id="tvPrev" aria-label="Sebelumnya">◀</button><button type="button" id="tvPauseB" aria-label="Jeda">⏸</button><button type="button" id="tvNext" aria-label="Berikutnya">▶</button><button type="button" id="tvFs" aria-label="Layar penuh">⛶</button><button type="button" id="tvX" aria-label="Keluar">✕</button></div>
 </div>
 
 <div id="lb"><button type="button" id="lbX" aria-label="Tutup foto">✕</button><img id="lbImg" alt="Foto NG part"><div id="lbHint">Cubit atau scroll untuk zoom, ketuk dua kali untuk reset</div></div>
@@ -316,7 +411,7 @@ const API='https://script.google.com/macros/s/AKfycbzYGUSx7fqmCXE8zc7iY4rY0w4bzK
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayISO=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
-let D=[],cur=null,MODELS=[],PARTS=[],addKind=null,Q=[],QERR='',qStatus='',qHideClosed=false,qCur=null,qEditing=null,qfFoto=null,qfRemove=false,addTarget=null,hideDone=false,SUMTXT='',openKey=null;
+let D=[],cur=null,MODELS=[],PARTS=[],addKind=null,Q=[],QERR='',qStatus='',qHideClosed=false,qCur=null,qEditing=null,qfFoto=null,qfRemove=false,addTarget=null,hideDone=false,SUMTXT='',openKey=null,loaded=false;
 
 // Manifest inline untuk Add to Home Screen
 (function(){
@@ -340,13 +435,13 @@ async function load(){
     const txt=await r.text();let j;
     try{j=JSON.parse(txt)}catch(_){throw new Error('Respons bukan JSON (HTTP '+r.status+'). Biasanya akses deployment belum "Anyone" atau URL bukan /exec yang benar.')}
     if(!j||j.ok!==true) throw new Error(j&&j.error?j.error:'Format respons tidak sesuai. Deployment kemungkinan masih memakai kode lama. Respons: '+txt.slice(0,120));
-    D=j.data||[];Q=j.quality||[];QERR=j.qError||'';
+    D=j.data||[];Q=j.quality||[];loaded=true;QERR=j.qError||'';
     const mv0=$('model').value,mv=mv0==='__new__'?'':mv0,M=j.models||[],P=j.parts||[];MODELS=M;PARTS=P;
     $('model').innerHTML='<option value="">'+(M.length?'Pilih model':'Tab MODEL kosong')+'</option>'+M.map(m=>`<option>${esc(m)}</option>`).join('')+'<option value="__new__">+ Tambah model baru...</option>';
     if(mv) $('model').value=mv;
     $('partList').innerHTML=P.map(p=>`<option value="${esc(p)}">`).join('');
     st.className='msg ok';st.textContent=`Terhubung: ${D.length} laporan, ${M.length} model, ${P.length} part`;
-    render();renderQ();
+    render();renderQ();renderD();tvRefresh();
   }catch(e){
     let m=e.message;
     if(e.name==='AbortError')m='Waktu habis (25 detik). Cek sinyal.';
@@ -566,14 +661,14 @@ function qVisible(){
   const cat=$('qCat').value,q=$('qSearch').value.trim().toLowerCase();
   return Q.filter(d=>(!cat||d.kategori===cat)&&(!q||(d.part+' '+d.code+' '+d.supplier+' '+d.problem).toLowerCase().includes(q)));
 }
-const qCard=d=>{const all=allChk(d),pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
+const qCard=d=>{const pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
   return `<div class="qcard ${esc(d.status)}" data-qid="${esc(d.id)}"><div class="qth">${d.foto?`<img src="${fotoURL(d.foto,400)}" alt="" loading="lazy">`:'<span>Tanpa foto</span>'}</div>
   <div class="qmain"><div class="ptop"><span class="pname">${esc(d.part)}</span><span class="badge q${esc(d.status)}">${esc(d.status)}</span></div>
   <div class="pmeta">${esc(d.code)} • ${esc(d.supplier)} • ${esc(d.kategori)}</div>
   <div class="qprob">${esc(d.problem)}</div>
-  <div class="qnum"><span>NG <b>${all?ratio(d.qty,d.defect)+'%':'-'}</b></span><span>${all?d.defect+' defect / ':''}${d.qty} pcs</span></div>
+  <div class="qnum"><span>NG <b>${ratio(d.qty,d.defect)}%</b></span><span>${d.defect} defect / ${d.qty} pcs</span></div>
   <div class="pbar blue"><i style="width:${pc}%"></i></div><div class="pcap">Dicek ${d.checked} / ${d.qty} (${pc}%)</div>
-  ${all&&d.defect>0?`<div class="pbar"><i style="width:${pr}%"></i></div><div class="pcap">Rework ${d.done} / ${d.defect} (${pr}%)</div>`:(all?'<div class="pcap">Tidak ada defect</div>':'')}</div></div>`};
+  ${d.defect>0?`<div class="pbar"><i style="width:${pr}%"></i></div><div class="pcap">Rework ${d.done} / ${d.defect} (${pr}%)</div>`:''}</div></div>`};
 function renderQ(){
   fillQLists();
   const B=qVisible(),c={Open:0,Monitoring:0,Closed:0};B.forEach(d=>{if(c[d.status]!=null)c[d.status]++});
@@ -586,14 +681,15 @@ function renderQ(){
 }
 function fillQD(){
   const d=Q.find(x=>x.id===qCur);if(!d){closeQD();return}
-  const all=allChk(d),pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
+  const pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
+  const kv=(l,v)=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`;
   $('qdPart').textContent=d.part;$('qdCat').textContent=d.kategori;
   $('qdBody').innerHTML=(d.foto?`<img class="qph" id="qdImg" src="${fotoURL(d.foto,1000)}" alt="Foto NG part"><div class="meta" style="text-align:center;margin:3px 0 0">Ketuk foto untuk zoom</div>`:'')
   +`<div class="qrow"><span class="badge q${esc(d.status)}">${esc(d.status)}</span><span class="meta">${esc(d.tanggal)}</span></div>
-  <div class="stats3"><div><small>Total qty</small><b>${d.qty}</b></div><div><small>Dicek</small><b>${d.checked}</b></div><div><small>Defect</small><b>${all?d.defect:'-'}</b></div><div class="rt"><small>Ratio NG</small><b>${all?ratio(d.qty,d.defect)+'%':'-'}</b></div></div>
+  <div class="stats3"><div><small>Total qty</small><b>${d.qty}</b></div><div><small>Dicek</small><b>${d.checked}</b></div><div><small>Defect</small><b>${d.defect}</b></div><div class="rt"><small>Ratio NG</small><b>${ratio(d.qty,d.defect)}%</b></div></div>
   <div style="font-size:13px;color:var(--ink2)">Pengecekan: <b>${d.checked}</b> dari ${d.qty} (${pc}%)</div><div class="pbar blue big"><i style="width:${pc}%"></i></div>
-  ${all&&d.defect>0?`<div style="font-size:13px;color:var(--ink2)">Rework selesai <b>${d.done}</b> dari ${d.defect} (${pr}%), sisa ${d.defect-d.done}</div><div class="pbar big"><i style="width:${pr}%"></i></div>`:(all?'<div class="meta" style="margin-bottom:6px">Tidak ada defect.</div>':'<div class="meta" style="margin-bottom:6px">Total defect diisi setelah semua part selesai dicek.</div>')}
-  <dl class="qdl"><dt>Part code</dt><dd>${esc(d.code)}</dd><dt>Supplier</dt><dd>${esc(d.supplier)}</dd><dt>Problem</dt><dd>${esc(d.problem)}</dd><dt>Lot problem</dt><dd>${esc(d.lot)||'-'}</dd><dt>Temporary action</dt><dd>${esc(d.action)||'-'}</dd></dl>
+  ${d.defect>0?`<div style="font-size:13px;color:var(--ink2)">Rework selesai <b>${d.done}</b> dari ${d.defect} (${pr}%), sisa ${d.defect-d.done}</div><div class="pbar big"><i style="width:${pr}%"></i></div>`:'<div class="meta" style="margin-bottom:6px">Belum ada defect tercatat.</div>'}
+  <div class="kvs">${kv('Part code',esc(d.code))}${kv('Supplier',esc(d.supplier))}${kv('Kategori',esc(d.kategori))}${kv('Problem',esc(d.problem))}${kv('Lot problem',esc(d.lot)||'-')}${kv('Temporary action',esc(d.action)||'-')}</div>
   <div class="meta">Update terakhir: ${esc(d.terakhir)||'-'}${d.who?' oleh '+esc(d.who):''}</div>
   <div class="row" style="margin-top:10px"><button type="button" class="btn" data-act="upd">UPDATE PROGRESS</button><button type="button" class="btn sec" data-act="edit">EDIT</button></div>`;
 }
@@ -620,12 +716,10 @@ function showPrev(){
   const b=$('qfDelImg');if(b)b.onclick=()=>{qfFoto=null;qfRemove=true;$('qfFile').value='';showPrev()};
 }
 function qfSync(){
-  const q=Number($('qfQty').value)||0,c=Number($('qfChk').value)||0,all=q>0&&c>=q;
-  $('qfDef').disabled=!all;if(!all)$('qfDef').value='';
-  const d=Number($('qfDef').value)||0;
-  $('qfDone').disabled=!(all&&d>0);if($('qfDone').disabled)$('qfDone').value='0';
-  $('qfHint').textContent=all?'':'Total Defect diisi setelah semua part selesai dicek (Qty Sudah Dicek = Total Qty).';
-  $('qfRatio').innerHTML=all&&$('qfDef').value!==''?'Ratio NG: <b>'+ratio(q,d)+'%</b> (otomatis)':'Ratio NG: otomatis setelah semua part dicek dan defect diisi';
+  const q=Number($('qfQty').value)||0,d=Number($('qfDef').value)||0;
+  $('qfDone').disabled=!(d>0);if(!(d>0))$('qfDone').value='0';
+  $('qfHint').textContent='Boleh diisi dan diupdate kapan saja selama pengecekan.';
+  $('qfRatio').innerHTML=q>0&&$('qfDef').value!==''?'Ratio NG: <b>'+ratio(q,d)+'%</b> (defect dibagi total qty, otomatis)':'Ratio NG: otomatis dari defect dibagi total qty';
 }
 $('qfQty').oninput=$('qfChk').oninput=$('qfDef').oninput=qfSync;
 function openQF(d){
@@ -635,7 +729,7 @@ function openQF(d){
   $('qfPart').value=d?d.part:'';$('qfCode').value=d?d.code:'';$('qfSup').value=d?d.supplier:'';$('qfProb').value=d?d.problem:'';
   setSeg('qfCat',d?d.kategori:'');setSeg('qfSt',d?d.status:'Open');
   $('qfQty').value=d?d.qty:'';$('qfChk').value=d?d.checked:'0';
-  $('qfDef').value=d&&allChk(d)?d.defect:'';$('qfDone').value=d?d.done:'0';
+  $('qfDef').value=d?d.defect:'';$('qfDone').value=d?d.done:'0';
   $('qfLot').value=d?d.lot:'';$('qfAct').value=d?d.action:'';$('qfFile').value='';
   try{$('qfWho').value=localStorage.getItem('pp_q_nama')||''}catch(e){}
   $('qfMsg').className='msg';$('qfMsg').textContent='';qfSync();showPrev();$('qBg').classList.add('on');
@@ -652,9 +746,9 @@ $('qfFile').onchange=async e=>{
 };
 $('qfSave').onclick=async()=>{
   const m=$('qfMsg');m.className='msg';
-  const q=Number($('qfQty').value),c=Number($('qfChk').value||0),all=q>0&&c>=q;
-  const b={tanggal:$('qfDate').value,part:$('qfPart').value.replace(/\s+/g,' ').trim(),code:$('qfCode').value.trim().toUpperCase(),supplier:$('qfSup').value.replace(/\s+/g,' ').trim(),problem:$('qfProb').value.trim(),kategori:getSeg('qfCat'),qty:q,checked:c,defect:all?Number($('qfDef').value):0,done:all?Number($('qfDone').value||0):0,status:getSeg('qfSt'),lot:$('qfLot').value.trim(),tact:$('qfAct').value.trim(),who:$('qfWho').value.replace(/\s+/g,' ').trim()};
-  const er=!b.tanggal?'Isi tanggal.':!b.part?'Isi nama part.':!b.code?'Isi part code.':!b.supplier?'Isi supplier.':!b.problem?'Isi problem.':!b.kategori?'Pilih kategori produk.':!(b.qty>0)?'Total qty harus lebih dari 0.':!(c>=0&&c<=q)?'Qty sudah dicek harus 0 sampai total qty.':(all&&$('qfDef').value==='')?'Isi total defect (semua part sudah dicek).':!(b.defect>=0&&b.defect<=q)?'Total defect harus 0 sampai total qty.':!(b.done>=0&&b.done<=b.defect)?'Qty rework selesai harus 0 sampai total defect.':!b.status?'Pilih status.':!b.who?'Isi Updated By.':'';
+  const q=Number($('qfQty').value),c=Number($('qfChk').value||0);
+  const b={tanggal:$('qfDate').value,part:$('qfPart').value.replace(/\s+/g,' ').trim(),code:$('qfCode').value.trim().toUpperCase(),supplier:$('qfSup').value.replace(/\s+/g,' ').trim(),problem:$('qfProb').value.trim(),kategori:getSeg('qfCat'),qty:q,checked:c,defect:Number($('qfDef').value||0),done:Number($('qfDone').value||0),status:getSeg('qfSt'),lot:$('qfLot').value.trim(),tact:$('qfAct').value.trim(),who:$('qfWho').value.replace(/\s+/g,' ').trim()};
+  const er=!b.tanggal?'Isi tanggal.':!b.part?'Isi nama part.':!b.code?'Isi part code.':!b.supplier?'Isi supplier.':!b.problem?'Isi problem.':!b.kategori?'Pilih kategori produk.':!(q>0)?'Total qty harus lebih dari 0.':!(c>=0&&c<=q)?'Qty sudah dicek harus 0 sampai total qty.':!(b.defect>=0&&b.defect<=q)?'Total defect harus 0 sampai total qty.':!(b.done>=0&&b.done<=b.defect)?'Qty rework selesai harus 0 sampai total defect.':!b.status?'Pilih status.':!b.who?'Isi Updated By.':'';
   if(er)return m.className='msg err',m.textContent=er;
   $('qfSave').disabled=true;m.textContent=qfFoto?'Mengunggah foto dan menyimpan...':'Menyimpan...';
   try{
@@ -667,18 +761,15 @@ $('qfSave').onclick=async()=>{
 
 // --- update progress cepat ---
 function quSync(){
-  const d=Q.find(x=>x.id===qCur);if(!d)return;
-  const c=Number($('quChk').value)||0,all=d.qty>0&&c>=d.qty;
-  $('quDef').disabled=!all;if(!all)$('quDef').value='';
   const df=Number($('quDef').value)||0;
-  $('quDone').disabled=!(all&&df>0);if($('quDone').disabled)$('quDone').value='0';
-  $('quHint').textContent=all?'':'Total defect diisi setelah semua part dicek ('+d.qty+' pcs).';
+  $('quDone').disabled=!(df>0);if(!(df>0))$('quDone').value='0';
+  $('quHint').textContent='Total defect boleh diupdate kapan saja.';
 }
 $('quChk').oninput=$('quDef').oninput=quSync;
 function openQU(){
   const d=Q.find(x=>x.id===qCur);if(!d)return;
   $('quInfo').textContent=d.part+' | Total qty '+d.qty+' pcs';
-  $('quChk').value=d.checked;$('quDef').value=allChk(d)?d.defect:'';$('quDone').value=d.done;setSeg('quSt',d.status);
+  $('quChk').value=d.checked;$('quDef').value=d.defect;$('quDone').value=d.done;setSeg('quSt',d.status);
   $('quMsg').className='msg';$('quMsg').textContent='';
   try{$('quWho').value=localStorage.getItem('pp_q_nama')||''}catch(e){}
   quSync();$('quBg').classList.add('on');
@@ -686,16 +777,12 @@ function openQU(){
 $('quCancel').onclick=()=>$('quBg').classList.remove('on');
 $('quSave').onclick=async()=>{
   const d=Q.find(x=>x.id===qCur),m=$('quMsg');if(!d)return;m.className='msg';
-  const c=Number($('quChk').value),all=d.qty>0&&c>=d.qty,status=getSeg('quSt'),who=$('quWho').value.replace(/\s+/g,' ').trim();
+  const c=Number($('quChk').value),defect=Number($('quDef').value||0),done=Number($('quDone').value||0),status=getSeg('quSt'),who=$('quWho').value.replace(/\s+/g,' ').trim();
   const bad=t=>(m.className='msg err',m.textContent=t);
   if(!who)return bad('Isi Updated By.');
   if(!(c>=0&&c<=d.qty))return bad('Qty sudah dicek harus 0 sampai '+d.qty+'.');
-  let defect=0,done=0;
-  if(all){
-    if($('quDef').value==='')return bad('Isi total defect (semua part sudah dicek).');
-    defect=Number($('quDef').value);if(!(defect>=0&&defect<=d.qty))return bad('Total defect harus 0 sampai '+d.qty+'.');
-    done=Number($('quDone').value||0);if(!(done>=0&&done<=defect))return bad('Qty rework harus 0 sampai '+defect+'.');
-  }
+  if(!(defect>=0&&defect<=d.qty))return bad('Total defect harus 0 sampai '+d.qty+'.');
+  if(!(done>=0&&done<=defect))return bad('Qty rework harus 0 sampai '+defect+'.');
   if(!status)return bad('Pilih status.');
   $('quSave').disabled=true;m.textContent='Menyimpan...';
   try{
@@ -725,8 +812,159 @@ $('lb').onpointermove=e=>{
 $('lb').onpointerup=$('lb').onpointercancel=e=>{lbP.delete(e.pointerId);const r=[...lbP.values()][0]||{x:e.clientX,y:e.clientY};lbSt={s:lbS,x:lbX,y:lbY,d:lbDist(),cx:r.x,cy:r.y}};
 $('lbImg').ondblclick=()=>{lbS=lbS>1?1:2.5;if(lbS===1)lbX=lbY=0;lbApply()};
 
+// ================= DIAGRAM =================
+const MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const COL={Belum:'#E60012',Partial:'#F5B400',Complete:'#1E9E4F',Open:'#E60012',Monitoring:'#F5B400',Closed:'#1E9E4F'};
+const pdate=t=>{const m=String(t).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const mkey=t=>{const d=pdate(t);return d?d.getFullYear()*12+d.getMonth():-1};
+function inPer(t,per){if(per==='all')return true;const d=pdate(t);if(!d)return false;const n=new Date();return d>=new Date(n.getFullYear(),n.getMonth()-(per==='3m'?2:0),1)}
+const last6=()=>{const n=new Date(),a=[];for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);a.push({k:d.getFullYear()*12+d.getMonth(),l:MONTHS[d.getMonth()]})}return a};
+function shortStats(per){
+  const R=D.filter(d=>inPer(d.tanggal,per)),st={Belum:0,Partial:0,Complete:0};
+  R.forEach(d=>{if(st[d.statusCMC]!=null)st[d.statusCMC]++});
+  const out=D.filter(d=>d.statusCMC!=='Complete'),byLine={},byModel={};
+  out.forEach(d=>{byLine[d.line]=(byLine[d.line]||0)+Math.abs(d.sisa);byModel[d.model]=(byModel[d.model]||0)+Math.abs(d.sisa)});
+  return {total:R.length,st,outN:out.length,outQty:out.reduce((a,d)=>a+Math.abs(d.sisa),0),
+    byLine:Object.entries(byLine).sort(),top:Object.entries(byModel).sort((a,b)=>b[1]-a[1]).slice(0,5),
+    tr:last6().map(m=>({l:m.l,v:D.filter(d=>mkey(d.tanggal)===m.k).length}))};
+}
+function defStats(per){
+  const R=Q.filter(d=>inPer(d.tanggal,per)),st={Open:0,Monitoring:0,Closed:0};
+  let sq=0,sd=0,sr=0;R.forEach(d=>{if(st[d.status]!=null)st[d.status]++;sq+=d.qty;sd+=d.defect;sr+=d.done});
+  const sup={},cat={Twintub:0,'Full Auto':0,'Front Loading':0};
+  R.forEach(d=>{const o=sup[d.supplier]||(sup[d.supplier]={q:0,d:0});o.q+=d.qty;o.d+=d.defect;if(cat[d.kategori]!=null)cat[d.kategori]+=d.defect});
+  return {total:R.length,st,ratio:ratio(sq,sd),rework:pct(sr,sd),
+    sup:Object.entries(sup).map(([l,o])=>({l,v:ratio(o.q,o.d)})).sort((a,b)=>b.v-a.v).slice(0,6),
+    cat:Object.entries(cat).map(([l,v])=>({l,v})),
+    tr:last6().map(m=>({l:m.l,v:Q.filter(d=>mkey(d.tanggal)===m.k).length}))};
+}
+function donut(items,label){
+  const tot=items.reduce((a,b)=>a+b.v,0),C=2*Math.PI*70;let cum=0;
+  const segs=tot?items.filter(i=>i.v>0).map(i=>{const f=i.v/tot,x=`<circle cx="100" cy="100" r="70" fill="none" stroke="${i.c}" stroke-width="30" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-cum*C}" transform="rotate(-90 100 100)"/>`;cum+=f;return x}).join(''):'<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(128,128,128,.3)" stroke-width="30"/>';
+  return `<svg viewBox="0 0 200 200" class="donut">${segs}<text x="100" y="106" text-anchor="middle" class="dn">${tot}</text><text x="100" y="130" text-anchor="middle" class="dl">${label}</text></svg>`;
+}
+const legend=items=>`<div class="lg">${items.map(i=>`<span><i style="background:${i.c}"></i>${i.l} <b>${i.v}</b></span>`).join('')}</div>`;
+function hbars(rows,unit,color){
+  if(!rows.length)return '<div class="nodata">Belum ada data</div>';
+  const mx=Math.max(1,...rows.map(r=>r.v));
+  return `<div class="hbs">${rows.map(r=>`<div class="hb"><span class="hl">${esc(r.l)}</span><div class="ht"><i style="width:${r.v?Math.max(3,r.v/mx*100):0}%;background:${r.c||color}"></i></div><b>${r.v}${unit||''}</b></div>`).join('')}</div>`;
+}
+const vbars=(rows,color)=>{const mx=Math.max(1,...rows.map(r=>r.v));return `<div class="vbs">${rows.map(r=>`<div class="vb"><b>${r.v}</b><div class="vt"><i style="height:${r.v?Math.max(5,r.v/mx*100):0}%;background:${color}"></i></div><span>${r.l}</span></div>`).join('')}</div>`};
+const kpi=(l,v,c)=>`<div class="kp"><small>${l}</small><b${c?` style="color:${c}"`:''}>${v}</b></div>`;
+function shortCharts(per){
+  const s=shortStats(per),it=[{l:'Belum',v:s.st.Belum,c:COL.Belum},{l:'Partial',v:s.st.Partial,c:COL.Partial},{l:'Complete',v:s.st.Complete,c:COL.Complete}];
+  return `<div class="kpis">${kpi('Laporan',s.total)}${kpi('Belum selesai',s.outN,COL.Belum)}${kpi('Sisa (pcs)',s.outQty,COL.Belum)}</div>
+  <div class="cgrid"><div class="cc"><h3>STATUS LAPORAN</h3><div class="dn2">${donut(it,'laporan')}${legend(it)}</div></div>
+  <div class="cc"><h3>SISA PER LINE (PCS)</h3>${hbars(s.byLine.map(([l,v])=>({l,v})),'',COL.Belum)}</div>
+  <div class="cc"><h3>TOP 5 MODEL (SISA PCS)</h3>${hbars(s.top.map(([l,v])=>({l,v})),'',COL.Belum)}</div>
+  <div class="cc"><h3>TREN LAPORAN PER BULAN</h3>${vbars(s.tr,'#1A56DB')}</div></div>`;
+}
+function defCharts(per){
+  const s=defStats(per),it=[{l:'Open',v:s.st.Open,c:COL.Open},{l:'Monitoring',v:s.st.Monitoring,c:COL.Monitoring},{l:'Closed',v:s.st.Closed,c:COL.Closed}];
+  const cc={Twintub:'#1A56DB','Full Auto':'#7E3AF2','Front Loading':'#0E9AA7'};
+  return `<div class="kpis">${kpi('Kasus',s.total)}${kpi('Ratio NG',s.ratio+'%',COL.Open)}${kpi('Rework',s.rework+'%',COL.Complete)}</div>
+  <div class="cgrid"><div class="cc"><h3>STATUS KASUS</h3><div class="dn2">${donut(it,'kasus')}${legend(it)}</div></div>
+  <div class="cc"><h3>RATIO NG PER SUPPLIER</h3>${hbars(s.sup,'%',COL.Open)}</div>
+  <div class="cc"><h3>DEFECT PER KATEGORI (PCS)</h3>${hbars(s.cat.map(x=>({...x,c:cc[x.l]})),'','#1A56DB')}</div>
+  <div class="cc"><h3>TREN KASUS PER BULAN</h3>${vbars(s.tr,'#E60012')}</div></div>`;
+}
+function renderD(){
+  const per=$('dPer').value;
+  $('dShort').innerHTML='<h2>Part Shortage</h2><div class="cv">'+shortCharts(per)+'</div>';
+  $('dDef').innerHTML='<h2>Part Defect</h2><div class="cv">'+defCharts(per)+'</div>';
+}
+$('dPer').onchange=renderD;
+$('dTv').onclick=()=>openTV(true);
+
+// ================= MODE TV (slideshow layar penuh) =================
+let tvOn=false,tvI=0,tvS=[],tvStart=0,tvDur=12000,tvPause=false,tvT1=0,tvT2=0,tvT3=0,tvCT=0;
+const tvEmpty=(icon,t)=>`<div class="tvempty"><div class="big">${icon}</div><h2>${t}</h2></div>`;
+function tvShortSlides(){
+  if(!loaded)return [{title:'PART SHORTAGE',ms:4000,html:tvEmpty('⏳','Memuat data...')}];
+  const out=D.filter(d=>d.statusCMC!=='Complete').sort((a,b)=>(a.statusCMC===b.statusCMC?0:a.statusCMC==='Belum'?-1:1)||a.line.localeCompare(b.line)||a.model.localeCompare(b.model));
+  if(!out.length)return [{title:'PART SHORTAGE',ms:10000,html:tvEmpty('✅','Semua part shortage sudah terpenuhi')}];
+  const max=innerHeight>innerWidth?6:8,pages=Math.ceil(out.length/max),per=Math.ceil(out.length/pages),S=[];
+  for(let p=0;p<pages;p++){
+    const rows=out.slice(p*per,(p+1)*per);
+    S.push({title:'PART SHORTAGE',sub:`${out.length} item belum selesai • halaman ${p+1}/${pages}`,ms:12000,html:`<div class="tvtbl"><div class="trow th"><span>LINE</span><span>MODEL</span><span>PART</span><span class="num">KURANG</span><span class="num">DATANG</span><span class="num">SISA</span><span>STATUS</span></div>${rows.map(d=>`<div class="trow r${esc(d.statusCMC)}"><span class="tl">${esc(d.line)}</span><span class="tm">${esc(d.model)}</span><span class="tp">${esc(d.part)}</span><span class="num">${d.kurang}</span><span class="num">${d.datang}</span><span class="num tsisa">${d.sisa}</span><span><em class="pill ${esc(d.statusCMC)}">${esc(d.statusCMC).toUpperCase()}</em></span></div>`).join('')}</div>`});
+  }
+  return S;
+}
+function tvCase(d){
+  const r=ratio(d.qty,d.defect),pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
+  return `<div class="tvcase"><div class="tvph">${d.foto?`<img src="${fotoURL(d.foto,1280)}" alt="">`:'<span>Tanpa foto</span>'}</div>
+  <div class="tvinfo"><div class="tvchips"><em class="pill ${esc(d.status)}">${esc(d.status).toUpperCase()}</em><em class="chip">${esc(d.kategori)}</em></div>
+  <h1 class="tvpart">${esc(d.part)}</h1><div class="tvsub">${esc(d.code)} • ${esc(d.supplier)}</div>
+  <div class="tvprob">${esc(d.problem)}</div>
+  <div class="tvstats"><div><small>RATIO NG</small><b class="rr">${r}%</b></div><div><small>DEFECT</small><b>${d.defect}</b></div><div><small>TOTAL QTY</small><b>${d.qty}</b></div></div>
+  <div class="tvbars"><span>Dicek ${d.checked} / ${d.qty} (${pc}%)</span><div class="tb"><i style="width:${pc}%;background:#3B82F6"></i></div>${d.defect>0?`<span>Rework ${d.done} / ${d.defect} (${pr}%)</span><div class="tb"><i style="width:${pr}%;background:#22A559"></i></div>`:''}</div>
+  ${d.action?`<div class="tvact"><small>TEMPORARY ACTION</small>${esc(d.action)}</div>`:''}
+  <div class="tvmeta">Lot: ${esc(d.lot)||'-'} • Update ${esc(d.terakhir)||esc(d.tanggal)}${d.who?' oleh '+esc(d.who):''}</div></div></div>`;
+}
+function tvDefSlides(){
+  if(!loaded)return [];
+  const act=Q.filter(d=>d.status!=='Closed').sort((a,b)=>(a.status===b.status?0:a.status==='Open'?-1:1)||(ratio(b.qty,b.defect)-ratio(a.qty,a.defect)));
+  const S=act.length?act.map((d,i)=>({title:'PART DEFECT',sub:`Kasus ${i+1} dari ${act.length}`,ms:12000,html:tvCase(d)})):[{title:'PART DEFECT',ms:10000,html:tvEmpty('✅','Tidak ada kasus defect aktif')}];
+  S.push({title:'RINGKASAN DEFECT',sub:'Semua periode',ms:14000,html:'<div class="cv dk tvch">'+defCharts('all')+'</div>'});
+  return S;
+}
+function tvBuild(){
+  tvS=[...tvShortSlides()];
+  if(loaded)tvS.push({title:'RINGKASAN SHORTAGE',sub:'Bulan ini',ms:14000,html:'<div class="cv dk tvch">'+shortCharts('month')+'</div>'});
+  tvS.push(...tvDefSlides());
+  if(tvI>=tvS.length)tvI=0;
+}
+function tvDraw(){
+  const s=tvS[tvI];if(!s)return;
+  $('tvTitle').textContent=s.title;$('tvSub').textContent=s.sub||'';
+  $('tvBody').innerHTML='<div class="slide">'+s.html+'</div>';
+  $('tvDots').innerHTML=tvS.map((_,i)=>`<i class="${i===tvI?'on':''}"></i>`).join('');
+}
+function tvShow(i){tvI=(i+tvS.length)%tvS.length;tvDraw();tvStart=Date.now();tvDur=(tvS[tvI]&&tvS[tvI].ms)||12000}
+function tvRefresh(){if(!tvOn)return;tvBuild();tvDraw()}
+function tvTick(){
+  if(tvPause)tvStart+=250;
+  const p=Math.min(1,(Date.now()-tvStart)/tvDur);$('tvBar').style.width=(p*100)+'%';
+  if(p>=1)tvShow(tvI+1);
+}
+function tvClock(){
+  const n=new Date();
+  $('tvTime').textContent=n.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'}).replace('.',':');
+  $('tvDate').textContent=n.toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function tvFlash(){const c=$('tvCtl');c.classList.add('show');clearTimeout(tvCT);tvCT=setTimeout(()=>c.classList.remove('show'),3500)}
+function tvFull(){
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    else{const el=document.documentElement,p=(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el);if(p&&p.catch)p.catch(()=>{})}
+  }catch(e){}
+}
+function openTV(fs){
+  if(tvOn)return;
+  tvOn=true;tvPause=false;$('tvPauseB').textContent='⏸';$('tvIcon').src=$('appIcon').src;
+  $('tv').classList.add('on');document.body.classList.add('tvmode');
+  tvBuild();tvShow(0);tvClock();tvFlash();
+  tvT1=setInterval(tvTick,250);tvT2=setInterval(tvClock,1000);tvT3=setInterval(()=>{load()},60000);
+  if(fs)tvFull();
+}
+function closeTV(){
+  tvOn=false;clearInterval(tvT1);clearInterval(tvT2);clearInterval(tvT3);
+  $('tv').classList.remove('on');document.body.classList.remove('tvmode');
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+$('tvPrev').onclick=()=>tvShow(tvI-1);$('tvNext').onclick=()=>tvShow(tvI+1);
+$('tvPauseB').onclick=()=>{tvPause=!tvPause;$('tvPauseB').textContent=tvPause?'▶':'⏸'};
+$('tvFs').onclick=tvFull;$('tvX').onclick=closeTV;
+$('tv').addEventListener('mousemove',tvFlash);$('tv').addEventListener('touchstart',tvFlash,{passive:true});
+document.addEventListener('keydown',e=>{
+  if(!tvOn)return;
+  if(e.key==='ArrowRight')tvShow(tvI+1);else if(e.key==='ArrowLeft')tvShow(tvI-1);
+  else if(e.key===' '){e.preventDefault();$('tvPauseB').onclick()}
+  else if(e.key==='f'||e.key==='F')tvFull();else if(e.key==='Escape'&&!document.fullscreenElement)closeTV();
+});
+
 function go(p){
-  const P={lapor:'pgLapor',sum:'pgSum',hist:'pgHist',q:'pgQ'};if(!P[p])p='lapor';
+  const P={lapor:'pgLapor',sum:'pgSum',hist:'pgHist',q:'pgQ',d:'pgD'};if(!P[p])p='lapor';
   Object.keys(P).forEach(k=>$(P[k]).classList.toggle('on',k===p));
   $('fbar').classList.toggle('on',p==='sum'||p==='hist');
   $('dock').classList.toggle('on',p==='sum');
@@ -743,6 +981,7 @@ resetItems();
 let t0='lapor';try{t0=localStorage.getItem('pp_tab')||'lapor'}catch(e){}
 go(t0);
 load();
+if(/[?&]tv=1/.test(location.search))openTV(false);
 </script>
 </body>
 </html>

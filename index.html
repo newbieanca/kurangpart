@@ -137,6 +137,10 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 #lb.on{display:flex}#lbImg{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #lbX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
 #lbHint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#BDC1C6;font-size:12px;pointer-events:none}
+.stats3{grid-template-columns:repeat(4,1fr)}
+.pbar.blue i{background:#1A56DB}
+.qdl dd{white-space:pre-line}
+input:disabled{background:#EEF0F3;color:#9AA0A6}
 </style>
 </head>
 <body>
@@ -226,13 +230,15 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
     <label>Kategori Produk</label>
     <div class="seg" id="qfCat"><button type="button" data-v="Twintub">Twintub</button><button type="button" data-v="Full Auto">Full Auto</button><button type="button" data-v="Front Loading">Front Loading</button></div>
     <div class="row"><div><label for="qfQty">Total Qty Part</label><input id="qfQty" type="number" inputmode="numeric" min="1" placeholder="cth: 500"></div>
-    <div><label for="qfDef">Total Defect</label><input id="qfDef" type="number" inputmode="numeric" min="0" placeholder="cth: 25"></div></div>
+    <div><label for="qfChk">Qty Sudah Dicek</label><input id="qfChk" type="number" inputmode="numeric" min="0" placeholder="cth: 300"></div></div>
+    <label for="qfDef">Total Defect</label><input id="qfDef" type="number" inputmode="numeric" min="0" placeholder="Terisi setelah semua part dicek">
+    <div class="meta" id="qfHint" style="margin-top:4px"></div>
     <div class="qratio" id="qfRatio"></div>
     <label for="qfDone">Qty Sudah Selesai di-Rework</label><input id="qfDone" type="number" inputmode="numeric" min="0" placeholder="0">
     <label>Status</label>
     <div class="seg st" id="qfSt"><button type="button" data-v="Open">Open</button><button type="button" data-v="Monitoring">Monitoring</button><button type="button" data-v="Closed">Closed</button></div>
     <label for="qfLot">Lot Problem</label><input id="qfLot" placeholder="Tulis lot.." autocomplete="off">
-    <label for="qfAct">Temporary Action</label><textarea id="qfAct" rows="2" placeholder="Tulis tindakan sementara.." maxlength="300"></textarea>
+    <label for="qfAct">Temporary Action</label><textarea id="qfAct" rows="4" placeholder="Tulis tindakan sementara.." maxlength="1000"></textarea>
     <label for="qfFile">Foto (1 foto)</label><input id="qfFile" type="file" accept="image/*">
     <div class="fprev" id="qfPrev"></div>
     <label for="qfWho">Updated By</label><input id="qfWho" placeholder="Masukkan Nama.." autocomplete="off">
@@ -253,6 +259,9 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
     <h2>Update Progress</h2>
     <div id="quInfo" class="meta" style="margin-bottom:6px"></div>
     <label for="quWho">Updated By</label><input id="quWho" placeholder="Masukkan Nama.." autocomplete="off">
+    <label for="quChk">Qty Sudah Dicek</label><input id="quChk" type="number" inputmode="numeric" min="0">
+    <label for="quDef">Total Defect</label><input id="quDef" type="number" inputmode="numeric" min="0" placeholder="Terisi setelah semua part dicek">
+    <div class="meta" id="quHint" style="margin-top:4px"></div>
     <label for="quDone">Qty Sudah Selesai di-Rework</label><input id="quDone" type="number" inputmode="numeric" min="0">
     <label>Status</label>
     <div class="seg st" id="quSt"><button type="button" data-v="Open">Open</button><button type="button" data-v="Monitoring">Monitoring</button><button type="button" data-v="Closed">Closed</button></div>
@@ -543,6 +552,7 @@ $('hist').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openUpd(b
 // ================= Quality Defect Part =================
 const fotoURL=(id,w)=>id?'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||800):'';
 const ratio=(q,d)=>q>0?Math.round(d/q*10000)/100:0;
+const allChk=d=>d.qty>0&&d.checked>=d.qty;
 const pct=(a,b)=>b>0?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
 const toISO=t=>{const m=String(t).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:todayISO()};
 const getSeg=id=>{const b=$(id).querySelector('.on');return b?b.dataset.v:''};
@@ -556,13 +566,14 @@ function qVisible(){
   const cat=$('qCat').value,q=$('qSearch').value.trim().toLowerCase();
   return Q.filter(d=>(!cat||d.kategori===cat)&&(!q||(d.part+' '+d.code+' '+d.supplier+' '+d.problem).toLowerCase().includes(q)));
 }
-const qCard=d=>{const r=ratio(d.qty,d.defect),p=pct(d.done,d.defect);
+const qCard=d=>{const all=allChk(d),pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
   return `<div class="qcard ${esc(d.status)}" data-qid="${esc(d.id)}"><div class="qth">${d.foto?`<img src="${fotoURL(d.foto,400)}" alt="" loading="lazy">`:'<span>Tanpa foto</span>'}</div>
   <div class="qmain"><div class="ptop"><span class="pname">${esc(d.part)}</span><span class="badge q${esc(d.status)}">${esc(d.status)}</span></div>
   <div class="pmeta">${esc(d.code)} • ${esc(d.supplier)} • ${esc(d.kategori)}</div>
   <div class="qprob">${esc(d.problem)}</div>
-  <div class="qnum"><span>NG <b>${r}%</b></span><span>${d.defect} / ${d.qty} pcs</span></div>
-  <div class="pbar"><i style="width:${p}%"></i></div><div class="pcap">Rework ${d.done} / ${d.defect} (${p}%)</div></div></div>`};
+  <div class="qnum"><span>NG <b>${all?ratio(d.qty,d.defect)+'%':'-'}</b></span><span>${all?d.defect+' defect / ':''}${d.qty} pcs</span></div>
+  <div class="pbar blue"><i style="width:${pc}%"></i></div><div class="pcap">Dicek ${d.checked} / ${d.qty} (${pc}%)</div>
+  ${all&&d.defect>0?`<div class="pbar"><i style="width:${pr}%"></i></div><div class="pcap">Rework ${d.done} / ${d.defect} (${pr}%)</div>`:(all?'<div class="pcap">Tidak ada defect</div>':'')}</div></div>`};
 function renderQ(){
   fillQLists();
   const B=qVisible(),c={Open:0,Monitoring:0,Closed:0};B.forEach(d=>{if(c[d.status]!=null)c[d.status]++});
@@ -575,12 +586,13 @@ function renderQ(){
 }
 function fillQD(){
   const d=Q.find(x=>x.id===qCur);if(!d){closeQD();return}
-  const r=ratio(d.qty,d.defect),p=pct(d.done,d.defect);
+  const all=allChk(d),pc=pct(d.checked,d.qty),pr=pct(d.done,d.defect);
   $('qdPart').textContent=d.part;$('qdCat').textContent=d.kategori;
   $('qdBody').innerHTML=(d.foto?`<img class="qph" id="qdImg" src="${fotoURL(d.foto,1000)}" alt="Foto NG part"><div class="meta" style="text-align:center;margin:3px 0 0">Ketuk foto untuk zoom</div>`:'')
   +`<div class="qrow"><span class="badge q${esc(d.status)}">${esc(d.status)}</span><span class="meta">${esc(d.tanggal)}</span></div>
-  <div class="stats3"><div><small>Total qty</small><b>${d.qty}</b></div><div><small>Defect</small><b>${d.defect}</b></div><div class="rt"><small>Ratio NG</small><b>${r}%</b></div></div>
-  <div style="font-size:13px;color:var(--ink2)">Rework selesai <b>${d.done}</b> dari ${d.defect} (${p}%), sisa ${d.defect-d.done}</div><div class="pbar big"><i style="width:${p}%"></i></div>
+  <div class="stats3"><div><small>Total qty</small><b>${d.qty}</b></div><div><small>Dicek</small><b>${d.checked}</b></div><div><small>Defect</small><b>${all?d.defect:'-'}</b></div><div class="rt"><small>Ratio NG</small><b>${all?ratio(d.qty,d.defect)+'%':'-'}</b></div></div>
+  <div style="font-size:13px;color:var(--ink2)">Pengecekan: <b>${d.checked}</b> dari ${d.qty} (${pc}%)</div><div class="pbar blue big"><i style="width:${pc}%"></i></div>
+  ${all&&d.defect>0?`<div style="font-size:13px;color:var(--ink2)">Rework selesai <b>${d.done}</b> dari ${d.defect} (${pr}%), sisa ${d.defect-d.done}</div><div class="pbar big"><i style="width:${pr}%"></i></div>`:(all?'<div class="meta" style="margin-bottom:6px">Tidak ada defect.</div>':'<div class="meta" style="margin-bottom:6px">Total defect diisi setelah semua part selesai dicek.</div>')}
   <dl class="qdl"><dt>Part code</dt><dd>${esc(d.code)}</dd><dt>Supplier</dt><dd>${esc(d.supplier)}</dd><dt>Problem</dt><dd>${esc(d.problem)}</dd><dt>Lot problem</dt><dd>${esc(d.lot)||'-'}</dd><dt>Temporary action</dt><dd>${esc(d.action)||'-'}</dd></dl>
   <div class="meta">Update terakhir: ${esc(d.terakhir)||'-'}${d.who?' oleh '+esc(d.who):''}</div>
   <div class="row" style="margin-top:10px"><button type="button" class="btn" data-act="upd">UPDATE PROGRESS</button><button type="button" class="btn sec" data-act="edit">EDIT</button></div>`;
@@ -607,18 +619,26 @@ function showPrev(){
   $('qfPrev').innerHTML=u?`<img src="${u}" alt="Pratinjau foto"><button type="button" class="lnk" id="qfDelImg">Hapus foto</button>`:'';
   const b=$('qfDelImg');if(b)b.onclick=()=>{qfFoto=null;qfRemove=true;$('qfFile').value='';showPrev()};
 }
-function qfRatio(){const q=Number($('qfQty').value),d=Number($('qfDef').value);$('qfRatio').innerHTML=q>0&&d>=0?'Ratio NG: <b>'+ratio(q,d)+'%</b> (otomatis)':'Ratio NG: otomatis dari defect dibagi total qty'}
-$('qfQty').oninput=$('qfDef').oninput=qfRatio;
+function qfSync(){
+  const q=Number($('qfQty').value)||0,c=Number($('qfChk').value)||0,all=q>0&&c>=q;
+  $('qfDef').disabled=!all;if(!all)$('qfDef').value='';
+  const d=Number($('qfDef').value)||0;
+  $('qfDone').disabled=!(all&&d>0);if($('qfDone').disabled)$('qfDone').value='0';
+  $('qfHint').textContent=all?'':'Total Defect diisi setelah semua part selesai dicek (Qty Sudah Dicek = Total Qty).';
+  $('qfRatio').innerHTML=all&&$('qfDef').value!==''?'Ratio NG: <b>'+ratio(q,d)+'%</b> (otomatis)':'Ratio NG: otomatis setelah semua part dicek dan defect diisi';
+}
+$('qfQty').oninput=$('qfChk').oninput=$('qfDef').oninput=qfSync;
 function openQF(d){
   qEditing=d||null;qfFoto=null;qfRemove=false;
   $('qfTitle').textContent=d?'Edit Kasus NG Part':'Tambah Kasus NG Part';
   $('qfDate').value=d?toISO(d.tanggal):todayISO();
   $('qfPart').value=d?d.part:'';$('qfCode').value=d?d.code:'';$('qfSup').value=d?d.supplier:'';$('qfProb').value=d?d.problem:'';
   setSeg('qfCat',d?d.kategori:'');setSeg('qfSt',d?d.status:'Open');
-  $('qfQty').value=d?d.qty:'';$('qfDef').value=d?d.defect:'';$('qfDone').value=d?d.done:'0';
+  $('qfQty').value=d?d.qty:'';$('qfChk').value=d?d.checked:'0';
+  $('qfDef').value=d&&allChk(d)?d.defect:'';$('qfDone').value=d?d.done:'0';
   $('qfLot').value=d?d.lot:'';$('qfAct').value=d?d.action:'';$('qfFile').value='';
   try{$('qfWho').value=localStorage.getItem('pp_q_nama')||''}catch(e){}
-  $('qfMsg').className='msg';$('qfMsg').textContent='';qfRatio();showPrev();$('qBg').classList.add('on');
+  $('qfMsg').className='msg';$('qfMsg').textContent='';qfSync();showPrev();$('qBg').classList.add('on');
 }
 $('qfCancel').onclick=()=>$('qBg').classList.remove('on');
 function compress(file){return new Promise((res,rej)=>{
@@ -632,8 +652,9 @@ $('qfFile').onchange=async e=>{
 };
 $('qfSave').onclick=async()=>{
   const m=$('qfMsg');m.className='msg';
-  const b={tanggal:$('qfDate').value,part:$('qfPart').value.replace(/\s+/g,' ').trim(),code:$('qfCode').value.trim().toUpperCase(),supplier:$('qfSup').value.replace(/\s+/g,' ').trim(),problem:$('qfProb').value.trim(),kategori:getSeg('qfCat'),qty:Number($('qfQty').value),defect:Number($('qfDef').value),done:Number($('qfDone').value||0),status:getSeg('qfSt'),lot:$('qfLot').value.trim(),action:$('qfAct').value.trim(),who:$('qfWho').value.replace(/\s+/g,' ').trim()};
-  const er=!b.tanggal?'Isi tanggal.':!b.part?'Isi nama part.':!b.code?'Isi part code.':!b.supplier?'Isi supplier.':!b.problem?'Isi problem.':!b.kategori?'Pilih kategori produk.':!(b.qty>0)?'Total qty harus lebih dari 0.':!(b.defect>=0&&b.defect<=b.qty)?'Total defect harus 0 sampai total qty.':!(b.done>=0&&b.done<=b.defect)?'Qty rework selesai harus 0 sampai total defect.':!b.status?'Pilih status.':!b.who?'Isi Updated By.':'';
+  const q=Number($('qfQty').value),c=Number($('qfChk').value||0),all=q>0&&c>=q;
+  const b={tanggal:$('qfDate').value,part:$('qfPart').value.replace(/\s+/g,' ').trim(),code:$('qfCode').value.trim().toUpperCase(),supplier:$('qfSup').value.replace(/\s+/g,' ').trim(),problem:$('qfProb').value.trim(),kategori:getSeg('qfCat'),qty:q,checked:c,defect:all?Number($('qfDef').value):0,done:all?Number($('qfDone').value||0):0,status:getSeg('qfSt'),lot:$('qfLot').value.trim(),tact:$('qfAct').value.trim(),who:$('qfWho').value.replace(/\s+/g,' ').trim()};
+  const er=!b.tanggal?'Isi tanggal.':!b.part?'Isi nama part.':!b.code?'Isi part code.':!b.supplier?'Isi supplier.':!b.problem?'Isi problem.':!b.kategori?'Pilih kategori produk.':!(b.qty>0)?'Total qty harus lebih dari 0.':!(c>=0&&c<=q)?'Qty sudah dicek harus 0 sampai total qty.':(all&&$('qfDef').value==='')?'Isi total defect (semua part sudah dicek).':!(b.defect>=0&&b.defect<=q)?'Total defect harus 0 sampai total qty.':!(b.done>=0&&b.done<=b.defect)?'Qty rework selesai harus 0 sampai total defect.':!b.status?'Pilih status.':!b.who?'Isi Updated By.':'';
   if(er)return m.className='msg err',m.textContent=er;
   $('qfSave').disabled=true;m.textContent=qfFoto?'Mengunggah foto dan menyimpan...':'Menyimpan...';
   try{
@@ -645,23 +666,40 @@ $('qfSave').onclick=async()=>{
 };
 
 // --- update progress cepat ---
+function quSync(){
+  const d=Q.find(x=>x.id===qCur);if(!d)return;
+  const c=Number($('quChk').value)||0,all=d.qty>0&&c>=d.qty;
+  $('quDef').disabled=!all;if(!all)$('quDef').value='';
+  const df=Number($('quDef').value)||0;
+  $('quDone').disabled=!(all&&df>0);if($('quDone').disabled)$('quDone').value='0';
+  $('quHint').textContent=all?'':'Total defect diisi setelah semua part dicek ('+d.qty+' pcs).';
+}
+$('quChk').oninput=$('quDef').oninput=quSync;
 function openQU(){
   const d=Q.find(x=>x.id===qCur);if(!d)return;
-  $('quInfo').textContent=d.part+' | Defect '+d.defect+' pcs';$('quDone').value=d.done;setSeg('quSt',d.status);
+  $('quInfo').textContent=d.part+' | Total qty '+d.qty+' pcs';
+  $('quChk').value=d.checked;$('quDef').value=allChk(d)?d.defect:'';$('quDone').value=d.done;setSeg('quSt',d.status);
   $('quMsg').className='msg';$('quMsg').textContent='';
   try{$('quWho').value=localStorage.getItem('pp_q_nama')||''}catch(e){}
-  $('quBg').classList.add('on');
+  quSync();$('quBg').classList.add('on');
 }
 $('quCancel').onclick=()=>$('quBg').classList.remove('on');
 $('quSave').onclick=async()=>{
   const d=Q.find(x=>x.id===qCur),m=$('quMsg');if(!d)return;m.className='msg';
-  const done=Number($('quDone').value),status=getSeg('quSt'),who=$('quWho').value.replace(/\s+/g,' ').trim();
-  if(!who)return m.className='msg err',m.textContent='Isi Updated By.';
-  if(!(done>=0&&done<=d.defect))return m.className='msg err',m.textContent='Qty rework harus 0 sampai '+d.defect+'.';
-  if(!status)return m.className='msg err',m.textContent='Pilih status.';
+  const c=Number($('quChk').value),all=d.qty>0&&c>=d.qty,status=getSeg('quSt'),who=$('quWho').value.replace(/\s+/g,' ').trim();
+  const bad=t=>(m.className='msg err',m.textContent=t);
+  if(!who)return bad('Isi Updated By.');
+  if(!(c>=0&&c<=d.qty))return bad('Qty sudah dicek harus 0 sampai '+d.qty+'.');
+  let defect=0,done=0;
+  if(all){
+    if($('quDef').value==='')return bad('Isi total defect (semua part sudah dicek).');
+    defect=Number($('quDef').value);if(!(defect>=0&&defect<=d.qty))return bad('Total defect harus 0 sampai '+d.qty+'.');
+    done=Number($('quDone').value||0);if(!(done>=0&&done<=defect))return bad('Qty rework harus 0 sampai '+defect+'.');
+  }
+  if(!status)return bad('Pilih status.');
   $('quSave').disabled=true;m.textContent='Menyimpan...';
   try{
-    await post({action:'qUpdate',id:d.id,done,status,who});
+    await post({action:'qUpdate',id:d.id,checked:c,defect,done,status,who});
     try{localStorage.setItem('pp_q_nama',who)}catch(e){}
     $('quBg').classList.remove('on');await load();
   }catch(e){m.className='msg err';m.textContent='Gagal menyimpan: '+e.message}
